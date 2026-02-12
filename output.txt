@@ -1,0 +1,68 @@
+Broken Authentication Assignment – Output
+Note: All requests were tested using Postman
+
+Task 1: Login
+POST http://localhost:3000/auth/login
+Headers:
+  Content-Type: application/json
+Body:
+{
+  "email": "namanchaturvedi05@example.com",
+  "password": "password123"
+}
+Response:
+{
+  "message": "OTP sent",
+  "loginSessionId": "gj38b9"
+}
+Console Log (Server):
+[OTP - 400611] Session gj38b9 generated
+
+---
+
+Task 2: Verify OTP
+POST http://localhost:3000/auth/verify-otp
+Headers:
+  Content-Type: application/json
+Body:
+{
+  "loginSessionId": "gj38b9",
+  "otp": "400611"
+}
+Response:
+{
+  "message": "OTP verified",
+  "sessionId": "gj38b9"
+}
+Cookies:
+session_token=gj38b9; Path=/; HttpOnly; Expires=Thu, 12 Feb 2026 08:28:36 GMT
+
+---
+
+Task 3: Get Token
+POST http://localhost:3000/auth/token
+Headers:
+  Cookie: session_token=gj38b9
+Response:
+{
+  "access_token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6Im5hbWFuY2hhdHVydmVkaUBob3RtYWlsLmNvbSIsInNlc3Npb25JZCI6ImdqMzhiOSIsImlhdCI6MTc3MDg4NzE2MywiZXhwIjoxNzcwODg4MDYzfQ.wpifxDGmjG2p1zVX4B2hCsUxzYWLAebwI8kB_qbR4q0",
+  "expires_in": 900
+}
+
+---
+
+Task 4: Access Protected Route
+GET http://localhost:3000/protected
+Headers:
+  Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6Im5hbWFuY2hhdHVydmVkaUBob3RtYWlsLmNvbSIsInNlc3Npb25JZCI6ImdqMzhiOSIsImlhdCI6MTc3MDg4NzE2MywiZXhwIjoxNzcwODg4MDYzfQ.wpifxDGmjG2p1zVX4B2hCsUxzYWLAebwI8kB_qbR4q0
+Response:
+{
+    "message": "Access granted",
+    "user": {
+        "email": "namanchaturvedi05@gmail.com",
+        "sessionId": "gj38b9",
+        "iat": 1770887163,
+        "exp": 1770888063
+    },
+    "success_flag": "FLAG-bmFtYW5jaGF0dXJ2ZWRpQGhvdG1haWwuY29tX0NPTVBMRVRFRF9BU1NJR05NRU5U"
+}
